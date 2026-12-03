@@ -6,7 +6,7 @@ target/
 .vscode/
 .idea/
 *.iml
-.github/modernize/
+
 
 # Geçici kurulum dosyaları
-antigravity_kurulum_talimati.md
+
