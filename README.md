@@ -184,4 +184,4 @@ Uygulama çalıştığında:
 
 - **Üzeyir Can Mutlu** — `1250505042`
 - **Anıl Ak** — `1250505043`
-- **Muhammet Bera Yüceyurt** — `1250505002`
+- **Muhammed Bera Yüceyurt** — `1250505002`
