@@ -1,0 +1,19 @@
+
+==========================================================================================
+                          AOP PERFORMANS METRIKLERI RAPORU                                
+==========================================================================================
+Metot Adi                              | Zaman      | Sure (ms)    | Bellek (KB)  | Durum   
+------------------------------------------------------------------------------------------
+IrisDataService.loadDataset            | 21:59:32.570 |      15,3767 |       812,87 | BASARILI
+IrisDataService.describeDataset        | 21:59:32.612 |      23,9157 |       422,20 | BASARILI
+IrisDataService.preprocessData         | 21:59:32.626 |      12,8611 |       819,64 | BASARILI
+PcaService.computeCovarianceMatrix     | 21:59:32.640 |      12,9414 |         0,00 | BASARILI
+PcaService.performEigenDecomposition   | 21:59:32.648 |       7,6796 |         0,00 | BASARILI
+PcaService.projectData                 | 21:59:32.660 |      11,0303 |       828,86 | BASARILI
+VisualizationService.createScatterPlot | 21:59:34.062 |    1400,0947 |      7663,56 | BASARILI
+VisualizationService.createScreePlot   | 21:59:34.542 |     478,3744 |     35641,27 | BASARILI
+PcaService.projectData                 | 21:59:34.550 |       7,2762 |       813,02 | HATA    
+IrisDataService.loadDataset            | 21:59:34.559 |       7,7965 |       409,80 | HATA    
+------------------------------------------------------------------------------------------
+Toplam Cagri: 10 | Basarili: 8 | Hata Yakalanan: 2 | Toplam Sure: 1977,3466 ms
+==========================================================================================

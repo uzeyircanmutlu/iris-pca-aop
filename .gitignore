@@ -1,0 +1,12 @@
+# Maven derleme çıktıları
+target/
+*.class
+
+# IDE ve geliştirici araçları
+.vscode/
+.idea/
+*.iml
+.github/modernize/
+
+# Geçici kurulum dosyaları
+antigravity_kurulum_talimati.md

@@ -1,0 +1,116 @@
+2026-12-02 21:59:31.100 [main] INFO  com.iris.pca.IrisPcaApplication - Starting IrisPcaApplication using Java 25.0.4.1 with PID 3516 (C:\Users\User\OneDrive\Desktop\iris-pca-aop\target\classes started by User in C:\Users\User\OneDrive\Desktop\iris-pca-aop)
+2026-12-02 21:59:31.104 [main] INFO  com.iris.pca.IrisPcaApplication - No active profile set, falling back to 1 default profile: "default"
+2026-12-02 21:59:32.545 [main] INFO  com.iris.pca.IrisPcaApplication - Started IrisPcaApplication in 2.2 seconds (process running for 2.699)
+2026-12-02 21:59:32.550 [main] INFO  c.i.pca.runner.IrisPcaPipelineRunner - === IRIS PCA & AOP ANALIZ SURECI BASLATILDI ===
+2026-12-02 21:59:32.555 [main] INFO  com.iris.pca.aspect.LoggingAspect - [AOP-LOG] >>> Baslatiliyor: IrisDataService.loadDataset (Parametre sayisi: 1)
+2026-12-02 21:59:32.562 [main] INFO  c.iris.pca.aspect.ValidationAspect - [AOP-VALIDATE] 'loadDataset' icin dogrulama baslatildi (CSV dosya yolu kontrolu)
+2026-12-02 21:59:32.563 [main] INFO  c.iris.pca.aspect.ValidationAspect - [AOP-VALIDATE] 'loadDataset' dogrulamadan basariyla gecti.
+2026-12-02 21:59:32.569 [main] INFO  com.iris.pca.aspect.LoggingAspect - [AOP-LOG] <<< Tamamlandi: IrisDataService.loadDataset (Donus tipi: ArrayList)
+2026-12-02 21:59:32.587 [main] INFO  c.iris.pca.aspect.PerformanceAspect - [AOP-PERF] IrisDataService.loadDataset -> Sure: 15,3767 ms (15376700 ns) | Bellek Degisimi: 812,87 KB | Durum: BASARILI
+2026-12-02 21:59:32.588 [main] INFO  com.iris.pca.aspect.LoggingAspect - [AOP-LOG] >>> Baslatiliyor: IrisDataService.describeDataset (Parametre sayisi: 1)
+2026-12-02 21:59:32.588 [main] INFO  c.iris.pca.aspect.ValidationAspect - [AOP-VALIDATE] 'describeDataset' icin dogrulama baslatildi (Veri seti ozet analizi)
+2026-12-02 21:59:32.589 [main] INFO  c.iris.pca.aspect.ValidationAspect - [AOP-VALIDATE] 'describeDataset' dogrulamadan basariyla gecti.
+2026-12-02 21:59:32.591 [main] INFO  c.iris.pca.service.IrisDataService - ---------------- IRIS VERI SETI OZETI ----------------
+2026-12-02 21:59:32.592 [main] INFO  c.iris.pca.service.IrisDataService - Toplam Ornek Sayisi : 150
+2026-12-02 21:59:32.592 [main] INFO  c.iris.pca.service.IrisDataService - Ozellik Sayisi      : 4 (Sepal Length, Sepal Width, Petal Length, Petal Width)
+2026-12-02 21:59:32.592 [main] INFO  c.iris.pca.service.IrisDataService - Sinif Dagilimi      : {setosa=50, versicolor=50, virginica=50}
+2026-12-02 21:59:32.609 [main] INFO  c.iris.pca.service.IrisDataService -   Sepal Length (cm)  -> Min: 4,30 | Max: 7,90 | Ort: 5,8433 | StdSapma: 0,8281
+2026-12-02 21:59:32.610 [main] INFO  c.iris.pca.service.IrisDataService -   Sepal Width (cm)   -> Min: 2,00 | Max: 4,40 | Ort: 3,0573 | StdSapma: 0,4359
+2026-12-02 21:59:32.610 [main] INFO  c.iris.pca.service.IrisDataService -   Petal Length (cm)  -> Min: 1,00 | Max: 6,90 | Ort: 3,7580 | StdSapma: 1,7653
+2026-12-02 21:59:32.611 [main] INFO  c.iris.pca.service.IrisDataService -   Petal Width (cm)   -> Min: 0,10 | Max: 2,50 | Ort: 1,1993 | StdSapma: 0,7622
+2026-12-02 21:59:32.611 [main] INFO  c.iris.pca.service.IrisDataService - ------------------------------------------------------
+2026-12-02 21:59:32.611 [main] INFO  com.iris.pca.aspect.LoggingAspect - [AOP-LOG] <<< Tamamlandi: IrisDataService.describeDataset (Donus tipi: void)
+2026-12-02 21:59:32.612 [main] INFO  c.iris.pca.aspect.PerformanceAspect - [AOP-PERF] IrisDataService.describeDataset -> Sure: 23,9157 ms (23915700 ns) | Bellek Degisimi: 422,20 KB | Durum: BASARILI
+2026-12-02 21:59:32.613 [main] INFO  com.iris.pca.aspect.LoggingAspect - [AOP-LOG] >>> Baslatiliyor: IrisDataService.preprocessData (Parametre sayisi: 1)
+2026-12-02 21:59:32.613 [main] INFO  c.iris.pca.aspect.ValidationAspect - [AOP-VALIDATE] 'preprocessData' icin dogrulama baslatildi (Z-Score standardizasyon on isleme)
+2026-12-02 21:59:32.614 [main] INFO  c.iris.pca.aspect.ValidationAspect - [AOP-VALIDATE] 'preprocessData' dogrulamadan basariyla gecti.
+2026-12-02 21:59:32.615 [main] INFO  c.iris.pca.service.IrisDataService - On isleme tamamlandi: 150x4 matris Z-Score ile standardize edildi (Ortalama=0, StdSapma=1).
+2026-12-02 21:59:32.625 [main] INFO  com.iris.pca.aspect.LoggingAspect - [AOP-LOG] <<< Tamamlandi: IrisDataService.preprocessData (Donus tipi: Array2DRowRealMatrix)
+2026-12-02 21:59:32.626 [main] INFO  c.iris.pca.aspect.PerformanceAspect - [AOP-PERF] IrisDataService.preprocessData -> Sure: 12,8611 ms (12861100 ns) | Bellek Degisimi: 819,64 KB | Durum: BASARILI
+2026-12-02 21:59:32.627 [main] INFO  com.iris.pca.aspect.LoggingAspect - [AOP-LOG] >>> Baslatiliyor: PcaService.computeCovarianceMatrix (Parametre sayisi: 1)
+2026-12-02 21:59:32.627 [main] INFO  c.iris.pca.aspect.ValidationAspect - [AOP-VALIDATE] 'computeCovarianceMatrix' icin dogrulama baslatildi (Kovaryans matrisi hesaplama)
+2026-12-02 21:59:32.635 [main] INFO  c.iris.pca.aspect.ValidationAspect - [AOP-VALIDATE] 'computeCovarianceMatrix' dogrulamadan basariyla gecti.
+2026-12-02 21:59:32.639 [main] INFO  com.iris.pca.service.PcaService - 4x4 Kovaryans matrisi basariyla hesaplandi.
+2026-12-02 21:59:32.640 [main] INFO  com.iris.pca.aspect.LoggingAspect - [AOP-LOG] <<< Tamamlandi: PcaService.computeCovarianceMatrix (Donus tipi: BlockRealMatrix)
+2026-12-02 21:59:32.640 [main] INFO  c.iris.pca.aspect.PerformanceAspect - [AOP-PERF] PcaService.computeCovarianceMatrix -> Sure: 12,9414 ms (12941400 ns) | Bellek Degisimi: 0,00 KB | Durum: BASARILI
+2026-12-02 21:59:32.640 [main] INFO  com.iris.pca.aspect.LoggingAspect - [AOP-LOG] >>> Baslatiliyor: PcaService.performEigenDecomposition (Parametre sayisi: 1)
+2026-12-02 21:59:32.640 [main] INFO  c.iris.pca.aspect.ValidationAspect - [AOP-VALIDATE] 'performEigenDecomposition' icin dogrulama baslatildi (Ozdeger ve ozvektor ayristirmasi)
+2026-12-02 21:59:32.640 [main] INFO  c.iris.pca.aspect.ValidationAspect - [AOP-VALIDATE] 'performEigenDecomposition' dogrulamadan basariyla gecti.
+2026-12-02 21:59:32.647 [main] INFO  com.iris.pca.service.PcaService - Ozdeger (Eigenvalue) ve Ozvektor (Eigenvector) ayristirmasi tamamlandi.
+2026-12-02 21:59:32.648 [main] INFO  com.iris.pca.aspect.LoggingAspect - [AOP-LOG] <<< Tamamlandi: PcaService.performEigenDecomposition (Donus tipi: EigenDecomposition)
+2026-12-02 21:59:32.648 [main] INFO  c.iris.pca.aspect.PerformanceAspect - [AOP-PERF] PcaService.performEigenDecomposition -> Sure: 7,6796 ms (7679600 ns) | Bellek Degisimi: 0,00 KB | Durum: BASARILI
+2026-12-02 21:59:32.649 [main] INFO  com.iris.pca.aspect.LoggingAspect - [AOP-LOG] >>> Baslatiliyor: PcaService.projectData (Parametre sayisi: 4)
+2026-12-02 21:59:32.649 [main] INFO  c.iris.pca.aspect.ValidationAspect - [AOP-VALIDATE] 'projectData' icin dogrulama baslatildi (PCA boyut indirgeme ve projeksiyon)
+2026-12-02 21:59:32.649 [main] INFO  c.iris.pca.aspect.ValidationAspect - [AOP-VALIDATE] 'projectData' dogrulamadan basariyla gecti.
+2026-12-02 21:59:32.657 [main] INFO  com.iris.pca.service.PcaService - ---------------- PCA ANALIZ SONUCLARI ----------------
+2026-12-02 21:59:32.658 [main] INFO  com.iris.pca.service.PcaService -   PC1 -> Ozdeger: 2,9185 | Aciklanan Varyans: % 72,96 | Kumulatif: % 72,96
+2026-12-02 21:59:32.658 [main] INFO  com.iris.pca.service.PcaService -   PC2 -> Ozdeger: 0,9140 | Aciklanan Varyans: % 22,85 | Kumulatif: % 95,81
+2026-12-02 21:59:32.658 [main] INFO  com.iris.pca.service.PcaService -   PC3 -> Ozdeger: 0,1468 | Aciklanan Varyans: % 3,67 | Kumulatif: % 99,48
+2026-12-02 21:59:32.659 [main] INFO  com.iris.pca.service.PcaService -   PC4 -> Ozdeger: 0,0207 | Aciklanan Varyans: % 0,52 | Kumulatif: % 100,00
+2026-12-02 21:59:32.659 [main] INFO  com.iris.pca.service.PcaService - Veri 4 boyuttan 2 boyuta basariyla indirgendi.
+2026-12-02 21:59:32.659 [main] INFO  com.iris.pca.service.PcaService - ------------------------------------------------------
+2026-12-02 21:59:32.659 [main] INFO  com.iris.pca.aspect.LoggingAspect - [AOP-LOG] <<< Tamamlandi: PcaService.projectData (Donus tipi: PcaResult)
+2026-12-02 21:59:32.660 [main] INFO  c.iris.pca.aspect.PerformanceAspect - [AOP-PERF] PcaService.projectData -> Sure: 11,0303 ms (11030300 ns) | Bellek Degisimi: 828,86 KB | Durum: BASARILI
+2026-12-02 21:59:32.660 [main] INFO  c.i.pca.runner.IrisPcaPipelineRunner - Ilk 5 ornegin 2B PCA koordinatlari:
+2026-12-02 21:59:32.660 [main] INFO  c.i.pca.runner.IrisPcaPipelineRunner -   Ornek 1 (setosa    ) -> PC1: -2,2571 | PC2:  0,4784
+2026-12-02 21:59:32.661 [main] INFO  c.i.pca.runner.IrisPcaPipelineRunner -   Ornek 2 (setosa    ) -> PC1: -2,0740 | PC2: -0,6719
+2026-12-02 21:59:32.661 [main] INFO  c.i.pca.runner.IrisPcaPipelineRunner -   Ornek 3 (setosa    ) -> PC1: -2,3563 | PC2: -0,3408
+2026-12-02 21:59:32.661 [main] INFO  c.i.pca.runner.IrisPcaPipelineRunner -   Ornek 4 (setosa    ) -> PC1: -2,2917 | PC2: -0,5954
+2026-12-02 21:59:32.662 [main] INFO  c.i.pca.runner.IrisPcaPipelineRunner -   Ornek 5 (setosa    ) -> PC1: -2,3819 | PC2:  0,6447
+2026-12-02 21:59:32.662 [main] INFO  com.iris.pca.aspect.LoggingAspect - [AOP-LOG] >>> Baslatiliyor: VisualizationService.createScatterPlot (Parametre sayisi: 3)
+2026-12-02 21:59:32.662 [main] INFO  c.iris.pca.aspect.ValidationAspect - [AOP-VALIDATE] 'createScatterPlot' icin dogrulama baslatildi (PCA Scatter Plot olusturma)
+2026-12-02 21:59:32.663 [main] INFO  c.iris.pca.aspect.ValidationAspect - [AOP-VALIDATE] 'createScatterPlot' dogrulamadan basariyla gecti.
+2026-12-02 21:59:33.733 [main] INFO  c.i.pca.service.VisualizationService - Scatter Plot kaydedildi: output\iris_pca_scatter.png
+2026-12-02 21:59:34.060 [main] INFO  com.iris.pca.aspect.LoggingAspect - [AOP-LOG] <<< Tamamlandi: VisualizationService.createScatterPlot (Donus tipi: void)
+2026-12-02 21:59:34.062 [main] INFO  c.iris.pca.aspect.PerformanceAspect - [AOP-PERF] VisualizationService.createScatterPlot -> Sure: 1400,0947 ms (1400094700 ns) | Bellek Degisimi: 7663,56 KB | Durum: BASARILI
+2026-12-02 21:59:34.063 [main] INFO  com.iris.pca.aspect.LoggingAspect - [AOP-LOG] >>> Baslatiliyor: VisualizationService.createScreePlot (Parametre sayisi: 3)
+2026-12-02 21:59:34.063 [main] INFO  c.iris.pca.aspect.ValidationAspect - [AOP-VALIDATE] 'createScreePlot' icin dogrulama baslatildi (PCA Scree Plot olusturma)
+2026-12-02 21:59:34.064 [main] INFO  c.iris.pca.aspect.ValidationAspect - [AOP-VALIDATE] 'createScreePlot' dogrulamadan basariyla gecti.
+2026-12-02 21:59:34.521 [main] INFO  c.i.pca.service.VisualizationService - Scree Plot kaydedildi: output\iris_pca_scree.png
+2026-12-02 21:59:34.541 [main] INFO  com.iris.pca.aspect.LoggingAspect - [AOP-LOG] <<< Tamamlandi: VisualizationService.createScreePlot (Donus tipi: void)
+2026-12-02 21:59:34.542 [main] INFO  c.iris.pca.aspect.PerformanceAspect - [AOP-PERF] VisualizationService.createScreePlot -> Sure: 478,3744 ms (478374400 ns) | Bellek Degisimi: 35641,27 KB | Durum: BASARILI
+2026-12-02 21:59:34.543 [main] INFO  c.i.pca.runner.IrisPcaPipelineRunner - === AOP HATA YONETIMI VE DOGRULAMA TESTLERI BASLATILDI ===
+2026-12-02 21:59:34.543 [main] INFO  com.iris.pca.aspect.LoggingAspect - [AOP-LOG] >>> Baslatiliyor: PcaService.projectData (Parametre sayisi: 4)
+2026-12-02 21:59:34.543 [main] INFO  c.iris.pca.aspect.ValidationAspect - [AOP-VALIDATE] 'projectData' icin dogrulama baslatildi (PCA boyut indirgeme ve projeksiyon)
+2026-12-02 21:59:34.548 [main] ERROR c.i.pca.aspect.ErrorHandlingAspect - ========================================================================
+2026-12-02 21:59:34.549 [main] ERROR c.i.pca.aspect.ErrorHandlingAspect - [AOP-ERROR] HATA YAKALANDI!
+2026-12-02 21:59:34.549 [main] ERROR c.i.pca.aspect.ErrorHandlingAspect - [AOP-ERROR] Metot      : PcaService.projectData
+2026-12-02 21:59:34.549 [main] ERROR c.i.pca.aspect.ErrorHandlingAspect - [AOP-ERROR] Hata Tipi  : InvalidDataException
+2026-12-02 21:59:34.549 [main] ERROR c.i.pca.aspect.ErrorHandlingAspect - [AOP-ERROR] Mesaj      : PCA bilesen sayisi 1 ile 4 arasinda olmalidir. Girilen deger: 6
+2026-12-02 21:59:34.550 [main] ERROR c.i.pca.aspect.ErrorHandlingAspect - [AOP-ERROR] Argumanlar : [RealMatrix(150x4), EigenDecomposition, List(size=150), 6]
+2026-12-02 21:59:34.550 [main] ERROR c.i.pca.aspect.ErrorHandlingAspect - ========================================================================
+2026-12-02 21:59:34.550 [main] INFO  c.iris.pca.aspect.PerformanceAspect - [AOP-PERF] PcaService.projectData -> Sure: 7,2762 ms (7276200 ns) | Bellek Degisimi: 813,02 KB | Durum: HATA
+2026-12-02 21:59:34.551 [main] INFO  c.i.pca.runner.IrisPcaPipelineRunner - Test 1: Gecersiz bilesen sayisi hatasi AOP tarafindan yakalandi ve yonetildi.
+2026-12-02 21:59:34.551 [main] INFO  com.iris.pca.aspect.LoggingAspect - [AOP-LOG] >>> Baslatiliyor: IrisDataService.loadDataset (Parametre sayisi: 1)
+2026-12-02 21:59:34.551 [main] INFO  c.iris.pca.aspect.ValidationAspect - [AOP-VALIDATE] 'loadDataset' icin dogrulama baslatildi (CSV dosya yolu kontrolu)
+2026-12-02 21:59:34.557 [main] ERROR c.i.pca.aspect.ErrorHandlingAspect - ========================================================================
+2026-12-02 21:59:34.558 [main] ERROR c.i.pca.aspect.ErrorHandlingAspect - [AOP-ERROR] HATA YAKALANDI!
+2026-12-02 21:59:34.558 [main] ERROR c.i.pca.aspect.ErrorHandlingAspect - [AOP-ERROR] Metot      : IrisDataService.loadDataset
+2026-12-02 21:59:34.558 [main] ERROR c.i.pca.aspect.ErrorHandlingAspect - [AOP-ERROR] Hata Tipi  : InvalidDataException
+2026-12-02 21:59:34.558 [main] ERROR c.i.pca.aspect.ErrorHandlingAspect - [AOP-ERROR] Mesaj      : Iris veri seti dosyasi bulunamadi: src/main/resources/data/mevcut_olmayan.csv
+2026-12-02 21:59:34.558 [main] ERROR c.i.pca.aspect.ErrorHandlingAspect - [AOP-ERROR] Argumanlar : [src/main/resources/data/mevcut_olmayan.csv]
+2026-12-02 21:59:34.559 [main] ERROR c.i.pca.aspect.ErrorHandlingAspect - ========================================================================
+2026-12-02 21:59:34.559 [main] INFO  c.iris.pca.aspect.PerformanceAspect - [AOP-PERF] IrisDataService.loadDataset -> Sure: 7,7965 ms (7796500 ns) | Bellek Degisimi: 409,80 KB | Durum: HATA
+2026-12-02 21:59:34.559 [main] INFO  c.i.pca.runner.IrisPcaPipelineRunner - Test 2: Olmayan dosya yolu hatasi AOP tarafindan yakalandi ve yonetildi.
+2026-12-02 21:59:34.560 [main] INFO  c.i.p.m.PerformanceMetricsCollector - 
+==========================================================================================
+                          AOP PERFORMANS METRIKLERI RAPORU                                
+==========================================================================================
+Metot Adi                              | Zaman      | Sure (ms)    | Bellek (KB)  | Durum   
+------------------------------------------------------------------------------------------
+IrisDataService.loadDataset            | 21:59:32.570 |      15,3767 |       812,87 | BASARILI
+IrisDataService.describeDataset        | 21:59:32.612 |      23,9157 |       422,20 | BASARILI
+IrisDataService.preprocessData         | 21:59:32.626 |      12,8611 |       819,64 | BASARILI
+PcaService.computeCovarianceMatrix     | 21:59:32.640 |      12,9414 |         0,00 | BASARILI
+PcaService.performEigenDecomposition   | 21:59:32.648 |       7,6796 |         0,00 | BASARILI
+PcaService.projectData                 | 21:59:32.660 |      11,0303 |       828,86 | BASARILI
+VisualizationService.createScatterPlot | 21:59:34.062 |    1400,0947 |      7663,56 | BASARILI
+VisualizationService.createScreePlot   | 21:59:34.542 |     478,3744 |     35641,27 | BASARILI
+PcaService.projectData                 | 21:59:34.550 |       7,2762 |       813,02 | HATA    
+IrisDataService.loadDataset            | 21:59:34.559 |       7,7965 |       409,80 | HATA    
+------------------------------------------------------------------------------------------
+Toplam Cagri: 10 | Basarili: 8 | Hata Yakalanan: 2 | Toplam Sure: 1977,3466 ms
+==========================================================================================
+
+2026-12-02 21:59:34.563 [main] INFO  c.i.p.m.PerformanceMetricsCollector - Performans raporu dosyaya kaydedildi: C:\Users\User\OneDrive\Desktop\iris-pca-aop\output\performance_report.txt
+2026-12-02 21:59:34.564 [main] INFO  c.i.pca.runner.IrisPcaPipelineRunner - === TUM ISLEMLER TAMAMLANDI ===
