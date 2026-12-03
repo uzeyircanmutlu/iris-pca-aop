@@ -110,15 +110,15 @@ Projede kesişen ilgiler, `@Order` anotasyonu ile deterministik bir yürütme zi
 ```
 
 1. **`PerformanceAspect` (`@Order(1)` — `@Around`):** En dış katmanda yer alarak doğrulama ve hata durumları dahil olmak üzere her servis çağrısının çalışma süresini (`System.nanoTime()`) ve JVM bellek değişimini ölçer; sonuçları `PerformanceMetricsCollector` üzerinde toplar.
-2. **`ErrorHandlingAspect` (`@Order(2)` — `@AfterThrowing`):** Alt katmanlarda veya doğrulama aşamasında fırlatılan tüm istisnaları yakalar; metot adını, istisna tipini, hata mesajını ve özetlenmiş metot argümanlarını merkezi olarak `ERROR` seviyesinde loglar.
+2. **`ErrorHandlingAspect` (`@Order(2)` — `@AfterThrowing`):** Alt katmanlarda veya doğrulama aşamasında fırlatılan tüm istisnaları izler; metot adını, istisna tipini, hata mesajını ve özetlenmiş metot argümanlarını merkezi olarak `ERROR` seviyesinde loglar.
 3. **`LoggingAspect` (`@Order(3)` — `@Before`, `@AfterReturning`):** Servis metotlarının çağrılma anını parametre sayısıyla birlikte, başarılı tamamlanma anını ise dönüş tipiyle birlikte hem konsola hem de `logs/iris-pca-aop.log` dosyasına yazar.
 4. **`ValidationAspect` (`@Order(4)` — `@Before("@annotation(validateData)")`):** Özel `@ValidateData` anotasyonu ile işaretlenen metotlar çalışmadan hemen önce devreye girer. `null`/boş parametre kontrolü, CSV dosya varlığı kontrolü, matris ve listelerde `NaN`/`Infinite` değer denetimi ile PCA bileşen sayısının `[1, 4]` aralığında olup olmadığını doğrular.
 
 ### Doğrulama ve Hata Yönetimi Test Senaryoları
-`IrisPcaPipelineRunner` içerisinde AOP katmanının hata yakalama ve doğrulama kabiliyetini doğrulamak amacıyla **2 kasıtlı hata testi** koşturulmaktadır:
+`IrisPcaPipelineRunner` içerisinde AOP katmanının hata izleme ve doğrulama kabiliyetini test etmek amacıyla **2 kasıtlı hata senaryosu** koşturulmaktadır:
 
 - **Test 1 — Geçersiz PCA Bileşen Sayısı Testi:** `PcaService.projectData(..., 6)` çağrısı ile 4 özellikli veri seti için geçersiz olan `6` bileşen talep edilmiştir. `ValidationAspect` hedef metot çalışmadan çağrıyı durdurarak `InvalidDataException` (*"PCA bilesen sayisi 1 ile 4 arasinda olmalidir. Girilen deger: 6"*) fırlatmış; hata `ErrorHandlingAspect` tarafından loglanmış ve `PerformanceAspect` tarafından `HATA` durumuyla kaydedilmiştir.
-- **Test 2 — Olmayan Veri Dosyası Yolu Testi:** `IrisDataService.loadDataset("src/main/resources/data/mevcut_olmayan.csv")` çağrısı ile mevcut olmayan bir dosya yolu verilmiştir. `ValidationAspect` dosya kontrolünde `InvalidDataException` (*"Iris veri seti dosyasi bulunamadi: ..."*) fırlatmış ve istisna merkezi AOP hata katmanı tarafından güvenli biçimde yönetilmiştir.
+- **Test 2 — Olmayan Veri Dosyası Yolu Testi:** `IrisDataService.loadDataset("src/main/resources/data/mevcut_olmayan.csv")` çağrısı ile mevcut olmayan bir dosya yolu verilmiştir. `ValidationAspect` dosya kontrolünde `InvalidDataException` (*"Iris veri seti dosyasi bulunamadi: ..."*) fırlatmış; istisna `ErrorHandlingAspect` (`@AfterThrowing`) tarafından merkezi olarak loglanmış ve akış `IrisPcaPipelineRunner` içerisindeki `try-catch` bloğuyla kontrollü şekilde sürdürülmüştür.
 
 ---
 
@@ -141,7 +141,7 @@ Uygulama çalıştırıldığında `PerformanceAspect` tarafından toplanan ve `
 
 > **Özet:** Toplam Çağrı: **10** | Başarılı: **8** | Hata Yakalanan: **2** | Toplam Süre: **1977,3466 ms**
 
-Matematiksel PCA adımlarının tamamı (`preprocessData`, `computeCovarianceMatrix`, `performEigenDecomposition`, `projectData`) toplamda **~44,5 ms** gibi oldukça düşük bir sürede tamamlanırken, toplam çalışma süresinin büyük bölümü yüksek çözünürlüklü PNG grafiklerinin oluşturulması ve diske işlenmesi (`XChart` görüntü işleme süreci) aşamasında gerçekleşmiştir.
+Matematiksel PCA adımlarının tamamı (`preprocessData`, `computeCovarianceMatrix`, `performEigenDecomposition`, `projectData`) toplamda **~44,5 ms** gibi oldukça düşük bir sürede tamamlanırken, toplam çalışma süresinin büyük bölümü PNG grafiklerinin diske yazılması ve XChart/Swing grafik pencerelerinin başlatılması aşamasında gerçekleşmiştir. Bellek değişimi değerleri JVM çöp toplayıcısından (GC) etkilendiği için yaklaşık heap değişimi göstergesi olarak değerlendirilmelidir.
 
 ---
 
@@ -165,7 +165,7 @@ Projeyi yerel ortamınızda derlemek ve çalıştırmak için **Java 17+** ve **
 
 ```bash
 # 1. Depoyu yerel ortamınıza klonlayın
-git clone https://github.com/uzeyircanmutlu/iris-pca-aop.git
+git clone [https://github.com/uzeyircanmutlu/iris-pca-aop.git](https://github.com/uzeyircanmutlu/iris-pca-aop.git)
 
 # 2. Proje dizinine geçin
 cd iris-pca-aop
